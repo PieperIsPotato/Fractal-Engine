@@ -1,0 +1,341 @@
+[gd_scene load_steps=11 format=3 uid="uid://2cwjghrkkgds"]
+
+[ext_resource type="Shader" uid="uid://ch2da00ackp8d" path="res://recursion.gdshader" id="1_0fbet"]
+[ext_resource type="Script" uid="uid://fmubcrnu1cb3" path="res://camera_2d.gd" id="2_62e2m"]
+[ext_resource type="Script" uid="uid://v2x23v38rtyo" path="res://mandelbrot.gd" id="2_qtu10"]
+[ext_resource type="Script" uid="uid://w11tvww7jh1t" path="res://line_edit.gd" id="4_ee4bf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0fbet"]
+shader = ExtResource("1_0fbet")
+shader_parameter/offset = Vector2(0, 0)
+shader_parameter/zoom = Vector2(0.25, 0.25)
+shader_parameter/a = 1.0
+shader_parameter/b = 1.0
+shader_parameter/c = 1.0
+shader_parameter/d = 2.0
+shader_parameter/e = 1.0
+shader_parameter/Rq = 0
+shader_parameter/Gq = 1
+shader_parameter/Bq = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_qtu10"]
+font_size = 12
+
+[sub_resource type="Theme" id="Theme_qtu10"]
+OptionButton/font_sizes/font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_ee4bf"]
+font_size = 12
+font_color = Color(1, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kbped"]
+font_size = 12
+font_color = Color(0, 1, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_fj5cn"]
+font_size = 12
+font_color = Color(0, 0, 1, 1)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Mandelbrot" type="ColorRect" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_0fbet")
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_qtu10")
+
+[node name="Camera" type="Node2D" parent="."]
+scale = Vector2(0.25, 0.25)
+script = ExtResource("2_62e2m")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="A Slider" type="HSlider" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_bottom = 16.0
+grow_horizontal = 0
+min_value = -3.0
+max_value = 3.0
+step = 0.01
+value = 1.0
+
+[node name="B Slider" type="HSlider" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 16.0
+offset_bottom = 32.0
+grow_horizontal = 0
+min_value = -3.0
+max_value = 3.0
+step = 0.01
+value = 1.0
+
+[node name="C Slider" type="HSlider" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 32.0
+offset_bottom = 48.0
+grow_horizontal = 0
+min_value = -3.0
+max_value = 3.0
+step = 0.01
+value = 1.0
+
+[node name="D Slider" type="HSlider" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 48.0
+offset_bottom = 64.0
+grow_horizontal = 0
+min_value = -3.0
+max_value = 3.0
+step = 0.01
+value = 2.0
+
+[node name="E Slider" type="HSlider" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 64.0
+offset_bottom = 80.0
+grow_horizontal = 0
+min_value = -3.0
+max_value = 3.0
+step = 0.01
+value = 1.0
+
+[node name="A Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -169.0
+offset_right = -129.0
+offset_bottom = 17.0
+grow_horizontal = 0
+text = "1"
+label_settings = SubResource("LabelSettings_qtu10")
+horizontal_alignment = 1
+
+[node name="B Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -169.0
+offset_top = 16.0
+offset_right = -129.0
+offset_bottom = 33.0
+grow_horizontal = 0
+text = "1"
+label_settings = SubResource("LabelSettings_qtu10")
+horizontal_alignment = 1
+
+[node name="C Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -169.0
+offset_top = 32.0
+offset_right = -129.0
+offset_bottom = 49.0
+grow_horizontal = 0
+text = "1"
+label_settings = SubResource("LabelSettings_qtu10")
+horizontal_alignment = 1
+
+[node name="D Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -169.0
+offset_top = 48.0
+offset_right = -129.0
+offset_bottom = 65.0
+grow_horizontal = 0
+text = "1"
+label_settings = SubResource("LabelSettings_qtu10")
+horizontal_alignment = 1
+
+[node name="E Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -169.0
+offset_top = 64.0
+offset_right = -129.0
+offset_bottom = 81.0
+grow_horizontal = 0
+text = "1"
+label_settings = SubResource("LabelSettings_qtu10")
+horizontal_alignment = 1
+
+[node name="f equation Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -84.0
+offset_right = 84.0
+offset_bottom = 17.0
+grow_horizontal = 2
+text = "f()"
+label_settings = SubResource("LabelSettings_qtu10")
+horizontal_alignment = 1
+
+[node name="R Options" type="OptionButton" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -143.0
+offset_top = 96.0
+offset_bottom = 121.0
+grow_horizontal = 0
+theme = SubResource("Theme_qtu10")
+toggle_mode = false
+alignment = 1
+selected = 0
+item_count = 7
+popup/item_0/text = "f(uv).x"
+popup/item_0/id = 0
+popup/item_1/text = "f(uv).y"
+popup/item_1/id = 1
+popup/item_2/text = "f(uv).x²+f(uv).y²"
+popup/item_2/id = 2
+popup/item_3/text = "0"
+popup/item_3/id = 3
+popup/item_4/text = "0.5"
+popup/item_4/id = 4
+popup/item_5/text = "1"
+popup/item_5/id = 5
+popup/item_6/text = "(f(uv).x + f(uv).y) / 2"
+popup/item_6/id = 6
+
+[node name="G Options" type="OptionButton" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 121.0
+offset_bottom = 146.0
+grow_horizontal = 0
+theme = SubResource("Theme_qtu10")
+alignment = 1
+selected = 1
+item_count = 7
+popup/item_0/text = "f(uv).x"
+popup/item_0/id = 0
+popup/item_1/text = "f(uv).y"
+popup/item_1/id = 1
+popup/item_2/text = "f(uv).x²+f(uv).y²"
+popup/item_2/id = 2
+popup/item_3/text = "0"
+popup/item_3/id = 3
+popup/item_4/text = "0.5"
+popup/item_4/id = 4
+popup/item_5/text = "1"
+popup/item_5/id = 5
+popup/item_6/text = "(f(uv).x + f(uv).y) / 2"
+popup/item_6/id = 6
+
+[node name="B Options" type="OptionButton" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 146.0
+offset_bottom = 171.0
+grow_horizontal = 0
+theme = SubResource("Theme_qtu10")
+alignment = 1
+selected = 2
+item_count = 7
+popup/item_0/text = "f(uv).x"
+popup/item_0/id = 0
+popup/item_1/text = "f(uv).y"
+popup/item_1/id = 1
+popup/item_2/text = "f(uv).x²+f(uv).y²"
+popup/item_2/id = 2
+popup/item_3/text = "0"
+popup/item_3/id = 3
+popup/item_4/text = "0.5"
+popup/item_4/id = 4
+popup/item_5/text = "1"
+popup/item_5/id = 5
+popup/item_6/text = "(f(uv).x + f(uv).y) / 2"
+popup/item_6/id = 6
+
+[node name="R Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -169.0
+offset_top = 96.0
+offset_right = -129.0
+offset_bottom = 121.0
+grow_horizontal = 0
+text = "R"
+label_settings = SubResource("LabelSettings_ee4bf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="G Label" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -169.0
+offset_top = 121.0
+offset_right = -129.0
+offset_bottom = 146.0
+grow_horizontal = 0
+text = "G"
+label_settings = SubResource("LabelSettings_kbped")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="B Label2" type="Label" parent="CanvasLayer"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -169.0
+offset_top = 146.0
+offset_right = -129.0
+offset_bottom = 171.0
+grow_horizontal = 0
+text = "B"
+label_settings = SubResource("LabelSettings_fj5cn")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer"]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("4_ee4bf")
+
+[node name="Timer" type="Timer" parent="CanvasLayer/LineEdit"]
+
+[connection signal="timeout" from="CanvasLayer/LineEdit/Timer" to="CanvasLayer/LineEdit" method="_on_timer_timeout"]
